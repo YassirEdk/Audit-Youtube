@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="420" viewBox="0 0 1280 420" role="img" aria-label="YouTube Channel Audit — trouvez ce qui freine votre chaîne">
+<defs>
+ <radialGradient id="r1" cx="85%" cy="100%" r="70%"><stop offset="0" stop-color="#FF2A2A" stop-opacity=".45"/><stop offset="1" stop-color="#FF2A2A" stop-opacity="0"/></radialGradient>
+ <radialGradient id="r2" cx="15%" cy="0%" r="60%"><stop offset="0" stop-color="#2B3B63" stop-opacity=".6"/><stop offset="1" stop-color="#2B3B63" stop-opacity="0"/></radialGradient>
+ <linearGradient id="gauge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF4E45"/><stop offset="1" stop-color="#FF0000"/></linearGradient>
+ <clipPath id="c"><rect width="1280" height="420" rx="20"/></clipPath>
+ <style>
+  .a{opacity:0;animation:u .8s cubic-bezier(.2,.7,.2,1) forwards}
+  .d1{animation-delay:.1s}.d2{animation-delay:.3s}.d3{animation-delay:.5s}.d4{animation-delay:.7s}.d5{animation-delay:.9s}
+  @keyframes u{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  .arc{stroke-dasharray:540.4;stroke-dashoffset:540.4;animation:g 1.8s cubic-bezier(.2,.7,.2,1) .6s forwards}
+  @keyframes g{to{stroke-dashoffset:97.3}}
+  .bar{transform-box:fill-box;transform-origin:bottom;transform:scaleY(0);animation:b .9s cubic-bezier(.2,.7,.2,1) forwards}
+  @keyframes b{to{transform:scaleY(1)}}
+  .row{opacity:0;animation:u .5s ease-out forwards}
+ </style>
+</defs>
+<g clip-path="url(#c)">
+ <rect width="1280" height="420" fill="#0F0F0F"/><rect width="1280" height="420" fill="url(#r1)"/><rect width="1280" height="420" fill="url(#r2)"/>
+ <g font-family="Inter, 'Roboto', 'Helvetica Neue', Arial, sans-serif">
+  <g transform="translate(64,54)"><g class="a d1"><rect width="40" height="28" rx="8" fill="#FF0000"/><path d="M16 8 L27 14 L16 20Z" fill="#fff"/>
+   <text x="52" y="22" font-size="24" font-weight="600" fill="#fff" letter-spacing="-.5">Audit</text><text x="117" y="10" font-size="8" fill="#aaa" letter-spacing="1">BETA</text></g></g>
+  <g class="a d1"><rect x="64" y="112" width="250" height="28" rx="8" fill="#272727" stroke="#3a3a3a"/><text x="189" y="131" font-size="12.5" text-anchor="middle" fill="#ddd">Free · Instant results · Public data only</text></g>
+  <text class="a d2" x="62" y="198" font-size="46" font-weight="700" fill="#fff" letter-spacing="-1.2">Find out what's holding</text>
+  <text class="a d2" x="62" y="252" font-size="46" font-weight="700" fill="#fff" letter-spacing="-1.2"><tspan fill="#FF0000">your channel</tspan> back</text>
+  <text class="a d3" x="64" y="292" font-size="15.5" fill="#aaa">Score sur 100 · 14 vérifications · rapport écrit par IA</text>
+  <g class="a d4"><rect x="64" y="318" width="430" height="46" rx="23" fill="#121212" stroke="#3EA6FF" stroke-opacity=".8"/>
+   <text x="88" y="347" font-size="15" fill="#777">@votre-chaîne</text><line x1="370" y1="326" x2="370" y2="356" stroke="#333"/><text x="384" y="346" font-size="12.5" fill="#ccc">20 videos</text>
+   <rect x="446" y="318" width="48" height="46" rx="0" fill="#222"/><path d="M446 318 h25 a23 23 0 0 1 23 23 v0 a23 23 0 0 1 -23 23 h-25z" fill="#272727"/>
+   <circle cx="467" cy="339" r="7" fill="none" stroke="#fff" stroke-width="2"/><line x1="472" y1="344" x2="477" y2="349" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+ </g>
+ <!-- result card illustration -->
+ <g transform="translate(720,58)"><g class="a d3" font-family="Inter, 'Roboto', 'Helvetica Neue', Arial, sans-serif">
+  <rect width="500" height="304" rx="18" fill="#181818" stroke="#2c2c2c"/>
+  <text x="24" y="34" font-size="11" fill="#888" letter-spacing="2">CHANNEL HEALTH · EXEMPLE</text>
+  <g transform="translate(120,160)">
+   <circle r="86" fill="none" stroke="#2a2a2a" stroke-width="14"/>
+   <circle class="arc" r="86" fill="none" stroke="url(#gauge)" stroke-width="14" stroke-linecap="round" transform="rotate(-90)"/>
+   <text y="8" font-size="46" font-weight="800" text-anchor="middle" fill="#fff">82</text><text y="34" font-size="12" text-anchor="middle" fill="#888">/ 100 · grade B</text>
+  </g>
+<g class="row" style="animation-delay:1.0s"><text x="250" y="78" font-size="12.5" fill="#ddd">Channel setup</text><text x="476" y="78" font-size="12" text-anchor="end" fill="#aaa">18/20</text><rect x="250" y="86" width="226" height="5" rx="2.5" fill="#2a2a2a"/><rect x="250" y="86" width="203" height="5" rx="2.5" fill="#2BA640"/></g><g class="row" style="animation-delay:1.15s"><text x="250" y="112" font-size="12.5" fill="#ddd">Video metadata</text><text x="476" y="112" font-size="12" text-anchor="end" fill="#aaa">27/36</text><rect x="250" y="120" width="226" height="5" rx="2.5" fill="#2a2a2a"/><rect x="250" y="120" width="170" height="5" rx="2.5" fill="#F2B705"/></g><g class="row" style="animation-delay:1.3s"><text x="250" y="146" font-size="12.5" fill="#ddd">Upload habits</text><text x="476" y="146" font-size="12" text-anchor="end" fill="#aaa">16/18</text><rect x="250" y="154" width="226" height="5" rx="2.5" fill="#2a2a2a"/><rect x="250" y="154" width="201" height="5" rx="2.5" fill="#2BA640"/></g><g class="row" style="animation-delay:1.45s"><text x="250" y="180" font-size="12.5" fill="#ddd">Performance</text><text x="476" y="180" font-size="12" text-anchor="end" fill="#aaa">21/26</text><rect x="250" y="188" width="226" height="5" rx="2.5" fill="#2a2a2a"/><rect x="250" y="188" width="183" height="5" rx="2.5" fill="#F2B705"/></g><rect class="bar" style="animation-delay:1.4s" x="250" y="256" width="16" height="26" rx="3" fill="#555"/><rect class="bar" style="animation-delay:1.46s" x="273" y="240" width="16" height="42" rx="3" fill="#FF0000"/><rect class="bar" style="animation-delay:1.52s" x="296" y="262" width="16" height="20" rx="3" fill="#555"/><rect class="bar" style="animation-delay:1.5799999999999998s" x="319" y="222" width="16" height="60" rx="3" fill="#FF0000"/><rect class="bar" style="animation-delay:1.64s" x="342" y="245" width="16" height="37" rx="3" fill="#555"/><rect class="bar" style="animation-delay:1.7s" x="365" y="252" width="16" height="30" rx="3" fill="#555"/><rect class="bar" style="animation-delay:1.7599999999999998s" x="388" y="233" width="16" height="49" rx="3" fill="#FF0000"/><rect class="bar" style="animation-delay:1.8199999999999998s" x="411" y="264" width="16" height="18" rx="3" fill="#555"/><rect class="bar" style="animation-delay:1.88s" x="434" y="217" width="16" height="65" rx="3" fill="#FF0000"/><rect class="bar" style="animation-delay:1.94s" x="457" y="243" width="16" height="39" rx="3" fill="#555"/><line x1="246" y1="247" x2="480" y2="247" stroke="#3EA6FF" stroke-dasharray="4 4" stroke-opacity=".8"/><text x="480" y="241" font-size="10" text-anchor="end" fill="#3EA6FF">médiane</text></g></g></g><rect x=".5" y=".5" width="1279" height="419" rx="20" fill="none" stroke="#fff" stroke-opacity=".08"/></svg>

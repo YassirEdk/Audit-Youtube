@@ -1,154 +1,297 @@
-# YouTube Channel Audit
+<div align="center">
 
-Feed it a channel, get back a written audit: which videos over/under-performed,
-what the winners have in common, title rewrites, and next-video ideas.
+<img src="docs/readme/banner.svg" alt="Audit — Find out what's holding your channel back" width="100%" />
 
-## Setup (one time)
+<br />
 
-**1. YouTube API key** — free, ~10 minutes:
+<p>
+  <img src="https://img.shields.io/badge/React-19-0F0F0F?style=for-the-badge&logo=react&logoColor=FF0033&labelColor=0F0F0F" alt="React 19" />
+  <img src="https://img.shields.io/badge/Vite-8-0F0F0F?style=for-the-badge&logo=vite&logoColor=FF0033&labelColor=0F0F0F" alt="Vite 8" />
+  <img src="https://img.shields.io/badge/FastAPI-Python-0F0F0F?style=for-the-badge&logo=fastapi&logoColor=FF0033&labelColor=0F0F0F" alt="FastAPI" />
+  <img src="https://img.shields.io/badge/Supabase-auth-0F0F0F?style=for-the-badge&logo=supabase&logoColor=FF0033&labelColor=0F0F0F" alt="Supabase" />
+  <img src="https://img.shields.io/badge/YouTube-Data_API_v3-0F0F0F?style=for-the-badge&logo=youtube&logoColor=FF0033&labelColor=0F0F0F" alt="YouTube Data API v3" />
+  <img src="https://img.shields.io/badge/Vercel-serverless-0F0F0F?style=for-the-badge&logo=vercel&logoColor=FF0033&labelColor=0F0F0F" alt="Vercel" />
+</p>
 
-1. Go to https://console.cloud.google.com and create a project
-2. APIs & Services → Library → search "YouTube Data API v3" → Enable
-3. APIs & Services → Credentials → Create Credentials → API key
-4. Copy the key
+<p>
+  <b>Un audit gratuit et instantané de n'importe quelle chaîne YouTube.</b><br />
+  <sub>Score sur 100 · 14 vérifications · graphique de performance · rapport écrit par IA (optionnel) · 5 langues</sub>
+</p>
 
-**2. Gemini API key** — https://aistudio.google.com/apikey — free, no card needed.
+<p>
+  <a href="https://audit-youtube.vercel.app"><b>🔗 audit-youtube.vercel.app</b></a>
+</p>
 
-**3. Put them in `.env`:**
+<p>
+  <a href="#-aperçu">Aperçu</a> &nbsp;·&nbsp;
+  <a href="#-fonctionnalités">Fonctionnalités</a> &nbsp;·&nbsp;
+  <a href="#-le-score">Score</a> &nbsp;·&nbsp;
+  <a href="#️-architecture">Architecture</a> &nbsp;·&nbsp;
+  <a href="#-démarrage">Démarrage</a> &nbsp;·&nbsp;
+  <a href="#-déploiement">Déploiement</a> &nbsp;·&nbsp;
+  <a href="#-crédits">Crédits</a>
+</p>
 
-```bash
-cp .env.example .env
-# then open .env and paste both keys in
+</div>
+
+<br />
+
+## 🎬 Aperçu
+
+<img src="docs/readme/desktop-home.jpg" alt="Accueil — Find out what's holding your channel back" width="100%" />
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/readme/desktop-checks.jpg" alt="Les vérifications" /></td>
+    <td width="50%"><img src="docs/readme/desktop-how.jpg" alt="Comment ça marche" /></td>
+  </tr>
+  <tr>
+    <td align="center"><sub><b>LES VÉRIFICATIONS</b> · Ce que l'audit contrôle</sub></td>
+    <td align="center"><sub><b>COMMENT ÇA MARCHE</b> · Une chaîne, un score, un plan</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/readme/desktop-plan.jpg" alt="Turn the score into a plan" /></td>
+    <td width="50%"><img src="docs/readme/desktop-faq.jpg" alt="FAQ" /></td>
+  </tr>
+  <tr>
+    <td align="center"><sub><b>DU SCORE AU PLAN</b> · Rapport et réécritures par IA</sub></td>
+    <td align="center"><sub><b>FAQ</b> · Données, limites, confidentialité</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/readme/desktop-fr.jpg" alt="Version française" /></td>
+    <td width="50%"><img src="docs/readme/desktop-guide.jpg" alt="Guide SEO prérendu" /></td>
+  </tr>
+  <tr>
+    <td align="center"><sub><b>/fr</b> · Interface traduite en 5 langues</sub></td>
+    <td align="center"><sub><b>GUIDES</b> · Pages prérendues pour le SEO</sub></td>
+  </tr>
+</table>
+
+### 📱 Sur mobile
+
+<img src="docs/readme/mobile.jpg" alt="Version mobile — accueil, sections, arabe RTL" width="100%" />
+
+> [!NOTE]
+> La carte « Channel health · 82 / B » de la bannière est un **exemple illustratif** : un vrai audit nécessite une clé YouTube Data API.
+
+<br />
+
+## ✨ Fonctionnalités
+
+<table>
+<tr>
+<td width="50%" valign="top"><p><b>💯 Score sur 100, sans IA</b><br /><sub>14 règles déterministes dans <code>score.py</code> : même chaîne, même score. Aucun modèle requis pour le score, la checklist et le graphique.</sub></p><p><b>📈 Performance vs la médiane</b><br /><sub>Chaque vidéo est comparée à la médiane de la chaîne — les hits ressortent en rouge, les vidéos de moins de 14 jours sont exclues.</sub></p><p><b>🧠 Rapport écrit par IA</b><br /><sub>Optionnel : un plan d'action en Markdown, généré par le fournisseur de votre choix (Groq, Gemini, DeepSeek, Claude, Ollama).</sub></p><p><b>✍️ Réécriture de titres &amp; « About »</b><br /><sub>Propositions de titres plus cliquables et d'une description de chaîne optimisée, analyse vidéo par vidéo.</sub></p><p><b>🔍 Analyse de concurrents</b><br /><sub>Recherche de chaînes avec suggestions, audit de n'importe quelle chaîne publique par handle, URL ou ID.</sub></p></td>
+<td width="50%" valign="top"><p><b>🔴 Abonnés en direct</b><br /><sub>Compteur rafraîchi en temps réel, et relevés quotidiens via un cron Vercel pour suivre l'évolution.</sub></p><p><b>👤 Comptes Supabase</b><br /><sub>Audits sauvegardés et historique. 20 vidéos analysées sans compte, jusqu'à 100 une fois connecté.</sub></p><p><b>🌍 5 langues</b><br /><sub>Anglais, français, espagnol (LatAm), portugais (BR) et arabe en RTL — avec un contrôle des clés i18n au build.</sub></p><p><b>🔎 SEO soigné</b><br /><sub>8 guides prérendus par langue, sitemap, hreflang, JSON-LD et image Open Graph générée.</sub></p><p><b>🔒 Données publiques uniquement</b><br /><sub>Aucune connexion à la chaîne auditée : pas d'accès YouTube Studio, rien à autoriser.</sub></p></td>
+</tr>
+</table>
+
+<br />
+
+## 💯 Le score
+
+<img src="docs/readme/score.svg" alt="Répartition du score : 14 vérifications sur 100 points" width="100%" />
+
+| Catégorie | Points | Vérifications (poids) |
+| --- | :---: | --- |
+| **Configuration de la chaîne** | 20 | bannière 5 · description « About » 7 · mots-clés 4 · handle 4 |
+| **Métadonnées vidéo** | 36 | tags 10 · descriptions 10 · titres 7 · sous-titres 5 · HD 4 |
+| **Habitudes de publication** | 18 | régularité 10 · récence 8 |
+| **Performance** | 26 | taux de hits 10 · portée (vues / abonné) 8 · engagement 8 |
+
+- **pass** = tous les points · **warn** = la moitié · **fail** = 0 · **skip** = retiré du dénominateur (donnée indisponible).
+- Notes : **A** ≥ 90 · **B** ≥ 80 · **C** ≥ 70 · **D** ≥ 60 · **F** en dessous.
+
+<details>
+<summary><b>Ce que l'outil voit — et ce qu'il ne voit pas</b></summary>
+
+<br />
+
+| ✅ Visible (API publique) | ❌ Invisible (YouTube Studio uniquement) |
+| --- | --- |
+| Titres, descriptions, tags, sous-titres, qualité HD | Rétention d'audience |
+| Vues, likes, commentaires, date de publication | Taux de clic (CTR) des miniatures |
+| Bannière, « About », mots-clés, handle | Sources de trafic, revenus |
+| Nombre d'abonnés | Données démographiques |
+
+La performance est relative : une vidéo est un « hit » par rapport à la médiane **de la chaîne elle-même**, pas d'un standard global.
+
+</details>
+
+<br />
+
+## 🏗️ Architecture
+
+<img src="docs/readme/architecture.svg" alt="Architecture : React → FastAPI sur Vercel → YouTube API, LLM, Supabase" width="100%" />
+
+| Endpoint | Rôle |
+| --- | --- |
+| `GET /api/health` | Vérifie que l'API et les clés sont configurées |
+| `POST /api/audit` | Récupère la chaîne et ses vidéos, calcule le score et la checklist |
+| `POST /api/report` | Rapport écrit par le LLM à partir de l'audit |
+| `POST /api/analyse/video` | Analyse d'une vidéo précise |
+| `POST /api/suggest/title` · `/api/suggest/about` | Réécriture de titre / description de chaîne |
+| `GET /api/channels/search` | Recherche et suggestions de chaînes |
+| `GET /api/subs/{id}` · `/api/live` | Abonnés en direct |
+| `GET /api/cron/refresh` | Relevés quotidiens (cron Vercel, protégé par `CRON_SECRET`) |
+
+### 🧠 Fournisseurs LLM
+
+Un seul fichier connaît les fournisseurs : `api/llm.py`. On choisit avec `LLM_PROVIDER`.
+
+| `LLM_PROVIDER` | Coût indicatif | Déployable | Remarque |
+| --- | --- | :---: | --- |
+| `groq` | gratuit (~1000 req/jour) | ✅ | recommandé par défaut |
+| `gemini` | gratuit (~20 req/jour) | ✅ | quota gratuit faible |
+| `deepseek` | ~0,001 $ / rapport | ✅ | très bon marché |
+| `anthropic` | ~0,10–0,30 $ / rapport | ✅ | la meilleure qualité de rédaction |
+| `ollama` | gratuit (local) | ❌ | tourne sur votre machine — Vercel ne peut pas joindre `localhost` |
+
+<br />
+
+## 🧱 Stack
+
+| Domaine | Outils |
+| --- | --- |
+| Frontend | React 19 · Vite 8 · `react-markdown` |
+| i18n | 5 locales (en, fr, es-419, pt-BR, ar RTL) · `check-i18n` au build |
+| SEO | `prerender.mjs` — guides statiques, sitemap, hreflang, JSON-LD |
+| Backend | FastAPI (Python) en fonction serverless Vercel (`maxDuration` 60 s) |
+| Données | YouTube Data API v3 |
+| Comptes | Supabase (auth, audits sauvegardés, historique, relevés d'abonnés) |
+| Qualité | oxlint |
+
+<details>
+<summary><b>📁 Structure du projet</b></summary>
+
+<br />
+
+```
+audit-youtube/
+├── api/
+│   ├── index.py          # point d'entrée Vercel (importe l'app)
+│   ├── server.py         # app FastAPI — tous les endpoints /api/*
+│   ├── audit.py          # collecte YouTube + CLI
+│   ├── score.py          # ⭐ les 14 règles et leurs poids
+│   ├── llm.py            # fournisseurs LLM (seul fichier qui les connaît)
+│   ├── authz.py          # vérifie le jeton Supabase (limites réelles)
+│   ├── growth.py         # analyses de croissance
+│   └── tracking.py       # historique des scores dans Supabase
+├── frontend/
+│   ├── src/
+│   │   ├── components/   # Score, Chart, VideoPanel, TitleFixer, AboutFixer,
+│   │   │                 # AuthModal, ChannelSuggest, LanguageSwitcher, Sidebar…
+│   │   └── …             # hooks (useLiveSubscribers, useSavedAudits, useAuditHistory)
+│   ├── prerender.mjs     # pages guides, sitemap, hreflang
+│   └── package.json
+├── supabase/             # schema.sql, tracking.sql, audit-history.sql…
+├── docs/readme/          # visuels de ce README
+├── SEO.md                # guide d'indexation
+├── vercel.json           # fonctions, rewrites, cron
+├── start-server.bat      # raccourcis Windows
+└── start-frontend.bat
 ```
 
-**Enabling the API is a separate step from creating the key.** If you skip it
-every request fails with "Requests to this API are blocked."
+</details>
 
-## Run — web UI
+<br />
 
-Two terminals, both starting from this folder (`yt-audit`).
+## 🚀 Démarrage
 
-Windows `cmd` needs **backslashes** — `.venv/Scripts/...` fails there because
-cmd reads `/` as a flag. Git Bash and PowerShell accept either.
+> Prérequis : **Python 3.11+**, **Node.js 20+**, une clé **YouTube Data API v3** et (optionnel) une clé LLM.
 
-```cmd
-:: Terminal 1 — API server
-cd C:\Users\USER\Desktop\Personal\yt-audit
-.venv\Scripts\python.exe -m uvicorn api.index:app --reload --reload-include .env --port 8000
+### 1. Les clés
 
-:: Terminal 2 — frontend
-cd C:\Users\USER\Desktop\Personal\yt-audit\frontend
+1. Créer un projet sur [Google Cloud Console](https://console.cloud.google.com/), puis **activer** « YouTube Data API v3 » — c'est une étape séparée de la création de la clé.
+2. Créer une clé API (Identifiants → Créer → Clé API).
+3. Pour le rapport IA : une clé gratuite [Groq](https://console.groq.com/keys) suffit.
+
+### 2. Configuration
+
+```bash
+git clone https://github.com/YassirEdk/Audit-Youtube.git
+cd Audit-Youtube
+cp .env.example .env
+```
+
+| Variable | Rôle |
+| --- | --- |
+| `YOUTUBE_API_KEY` | **obligatoire** |
+| `LLM_PROVIDER` | `groq` · `gemini` · `deepseek` · `anthropic` · `ollama` |
+| `GROQ_API_KEY` · `GEMINI_API_KEY` · `DEEPSEEK_API_KEY` · `ANTHROPIC_API_KEY` | la clé du fournisseur choisi |
+| `OLLAMA_MODEL` · `OLLAMA_BASE_URL` | si `ollama` |
+| `SUPABASE_URL` · `SUPABASE_ANON_KEY` · `SUPABASE_SERVICE_ROLE_KEY` | comptes (optionnel) — la *service role* ne va **jamais** dans le navigateur |
+| `CRON_SECRET` | protège `/api/cron/refresh` |
+
+Côté frontend, `frontend/.env` : `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`.
+
+### 3. Lancer (deux terminaux)
+
+```bash
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt -r requirements-dev.txt
+uvicorn api.index:app --reload --reload-include .env --port 8000
+```
+
+```bash
+cd frontend
+npm install
 npm run dev
 ```
 
-Open http://localhost:5173
+Ouvrir **http://localhost:5173** — Vite redirige `/api` vers le port 8000. Vérifier l'API sur http://localhost:8000/api/health.
 
-If port 8000 is already taken (`error while attempting to bind`), an old
-server is still running — close it, or use `--port 8001` and update the proxy
-target in `frontend/vite.config.js`.
+> Sous Windows : `start-server.bat` et `start-frontend.bat` font la même chose.
 
-**Changed a key and nothing happened?** `.env` is read once when the server
-starts. Check what it actually loaded:
+<details>
+<summary><b>⌨️ En ligne de commande</b></summary>
 
-```cmd
-curl http://localhost:8000/api/health
+<br />
+
+```bash
+python api/audit.py @NomDeLaChaine --videos 30 --out rapport.md
+python api/audit.py @NomDeLaChaine --no-report   # score seul, sans LLM
 ```
 
-If `provider` isn't what you set, you're talking to a server that started
-before the edit. Restart it.
+</details>
 
-## Run — command line
+| Commande (`frontend/`) | Action |
+| --- | --- |
+| `npm run dev` | Serveur de développement |
+| `npm run build` | `check:i18n` + build Vite + prérendu des guides |
+| `npm run check:i18n` | Vérifie que toutes les clés existent dans les 5 langues |
+| `npm run lint` | oxlint |
+| `npm run og` | Génère l'image Open Graph |
+| `npm run preview` | Prévisualiser le build |
 
-```cmd
-.venv\Scripts\python.exe api\audit.py https://www.youtube.com/@SomeChannel
-.venv\Scripts\python.exe api\audit.py @SomeChannel --videos 30
-.venv\Scripts\python.exe api\audit.py UC_x5XG1OV2P6uZZ5FSM9Ttw --out report.md
+### 💸 Coûts &amp; quotas
 
-:: Score and checklist only — no model needed, no quota spent
-.venv\Scripts\python.exe api\audit.py @SomeChannel --no-report
-```
+- **YouTube** : 10 000 unités / jour gratuites. Un audit coûte ~**4 unités** avec un ID `UC…`, ~**104** avec un handle (la recherche coûte 100).
+- **LLM** : voir le tableau des fournisseurs — Groq suffit largement pour démarrer.
+- **Vercel &amp; Supabase** : les offres gratuites suffisent.
 
-The report streams to your terminal. `--out` also saves it as markdown.
+<br />
 
-## What it costs
+## 🌍 Déploiement
 
-**YouTube API:** free, 10,000 quota units/day. A 50-video audit costs ~4 units
-if you pass a `UC...` channel ID, or ~104 if it has to search for a handle.
-Either way you won't run out.
+1. Importer le dépôt sur [Vercel](https://vercel.com) — `vercel.json` déclare la fonction Python et le build du frontend.
+2. Ajouter les variables d'environnement (celles du `.env` + `VITE_SUPABASE_*`).
+3. Pour les comptes : exécuter les fichiers de `supabase/` dans l'éditeur SQL Supabase (`schema.sql` en premier).
+4. Le cron `/api/cron/refresh` tourne **chaque jour à 06:00 UTC** — définir `CRON_SECRET`.
 
-**Gemini:** free tier, currently $0 per audit. The free tier limits requests
-per minute — if you run several audits back to back you may hit a 429 and need
-to wait a moment.
+> [!TIP]
+> Pour l'indexation Google (Search Console, sitemap, hreflang), voir **[SEO.md](SEO.md)**.
 
-## Switching models
+<br />
 
-`LLM_PROVIDER` in `.env` controls who writes the report:
+## 👤 Crédits
 
-| Value | Key variable | Key looks like | Cost | Limit | Deploys? |
-|---|---|---|---|---|---|
-| `groq` | `GROQ_API_KEY` | `gsk_...` | free | ~1000 reports/day | yes |
-| `ollama` | none | — | free | none | **no** |
-| `gemini` | `GEMINI_API_KEY` | `AIza...` / `AQ.Ab8...` | free tier | ~20 reports/day | yes |
-| `deepseek` | `DEEPSEEK_API_KEY` | `sk-...` | ~$0.001/report | none | yes |
-| `anthropic` | `ANTHROPIC_API_KEY` | `sk-ant-...` | ~$0.10–0.30/report | none | yes |
+<div align="center">
 
-**Use `groq` if you're deploying.** Free, no credit card, ~1000 reports/day,
-and it's a hosted API so it works from a serverless function.
+Conçu &amp; développé par<br />
+<a href="https://eddakhouche-prtfl.vercel.app/"><img src="https://img.shields.io/badge/%3C%20EDDAKHOUCHE%20%2F%3E-0F0F0F?style=for-the-badge&labelColor=0F0F0F&color=0F0F0F" alt="Eddakhouche" /></a>
 
-**Only the written report needs a model.** The health score, the checklist,
-and the performance chart are computed from the YouTube API alone — they work
-with no provider configured, and they're what you see first. The report is a
-separate button, so a capped free tier limits how many *reports* you write,
-not how many audits you can run.
+<br /><br />
 
-**`ollama` is free and unlimited** because the model runs on your machine.
-Install it from [ollama.com](https://ollama.com), then:
+<sub>Outil indépendant, non affilié à YouTube ni à Google.</sub>
 
-```cmd
-ollama pull llama3.1:8b
-```
-
-Set `LLM_PROVIDER=ollama` and you need no key at all.
-
-### Why Ollama can't be deployed
-
-A Vercel function is an ephemeral container with no GPU, a few hundred MB of
-space, and a hard time limit. There's nowhere for a multi-gigabyte model to
-live, and `localhost:11434` inside a function points at the function itself —
-which has nothing listening.
-
-Running Ollama on a server you rent and pointing `OLLAMA_BASE_URL` at it does
-work, but the economics are poor: a box with enough RAM costs more per month
-than DeepSeek would cost in a year of the same usage. Ollama also ships with
-**no authentication**, so exposing it to the internet hands your hardware to
-anyone who finds it.
-
-Use `groq` when deployed and `ollama` locally. Same codebase, one env var.
-
-**The prefixes matter.** A key pasted into the wrong slot fails to
-authenticate — a DeepSeek `sk-...` key will not work as a Gemini key.
-
-Only [llm.py](api/llm.py) knows about providers; the YouTube fetching and
-performance scoring are identical either way. Claude writes the best prose —
-worth comparing on a channel you know well before you sell anything.
-
-Note: `gemini-pro-latest` returns 429 on the free tier. `gemini-flash-latest`
-is the default and works.
-
-## What it can and can't see
-
-The YouTube Data API only exposes public data: views, likes, comments, titles,
-durations, publish dates. It **cannot** see retention, click-through rate,
-impressions, traffic sources, or audience demographics — those live in YouTube
-Studio and require the channel owner's OAuth login.
-
-So this audit reasons from view counts and titles. That's genuinely useful for
-spotting topic and packaging patterns, but it can't tell you whether a video
-failed because the thumbnail didn't get clicked or because people clicked and
-then left. If you sell audits, either say this upfront or ask the client for a
-Studio screenshot to fill the gap.
-
-Performance is scored against the channel's own **median** views, not the mean,
-so a single viral video doesn't make everything else look like a failure.
-Videos under 14 days old are excluded from the baseline and flagged, since
-their view counts are still climbing.
+</div>
