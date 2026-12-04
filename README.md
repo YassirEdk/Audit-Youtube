@@ -174,7 +174,7 @@ audit-youtube/
 │   ├── score.py          # ⭐ les 14 règles et leurs poids
 │   ├── llm.py            # fournisseurs LLM (seul fichier qui les connaît)
 │   ├── authz.py          # vérifie le jeton Supabase (limites réelles)
-│   ├── growth.py         # analyses de croissance
+│   ├── growth.py         # vitesse de croissance des abonnés
 │   └── tracking.py       # historique des scores dans Supabase
 ├── frontend/
 │   ├── src/
